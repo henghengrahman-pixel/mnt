@@ -1,0 +1,52 @@
+<%- include('../layouts/admin', {
+  body: `
+  <section class="admin-panel">
+    <div class="section-head">
+      <h2>Tambah Kategori</h2>
+    </div>
+    <form action="/admin/categories" method="POST" class="form-grid">
+      <div>
+        <label>Nama kategori</label>
+        <input type="text" name="name" placeholder="Contoh: Skincare" required />
+      </div>
+      <div>
+        <label>Deskripsi</label>
+        <input type="text" name="description" placeholder="Deskripsi singkat kategori" />
+      </div>
+      <button type="submit" class="btn btn-primary">Simpan Kategori</button>
+    </form>
+  </section>
+
+  <section class="admin-panel">
+    <div class="section-head">
+      <h2>Daftar Kategori</h2>
+    </div>
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Nama</th>
+            <th>Slug</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${categories.length ? categories.map((item) => `
+            <tr>
+              <td>${item.name}</td>
+              <td>${item.slug}</td>
+              <td>
+                <form action="/admin/categories/${item._id}?_method=DELETE" method="POST" onsubmit="return confirm('Hapus kategori ini?')">
+                  <button type="submit" class="btn btn-danger">Hapus</button>
+                </form>
+              </td>
+            </tr>
+          `).join('') : '<tr><td colspan="3">Belum ada kategori.</td></tr>'}
+        </tbody>
+      </table>
+    </div>
+  </section>
+  `,
+  title,
+  admin
+}) %>

@@ -1,0 +1,85 @@
+<%- include('../layouts/admin', {
+  body: `
+  <section class="admin-panel">
+    <form action="${formAction}" method="POST" enctype="multipart/form-data" class="form-grid two-col">
+      <div>
+        <label>Nama Produk</label>
+        <input type="text" name="title" value="${product?.title || ''}" required />
+      </div>
+      <div>
+        <label>Kategori</label>
+        <select name="category" required>
+          <option value="">Pilih kategori</option>
+          ${categories.map((item) => `<option value="${item._id}" ${product?.category?.toString() === item._id.toString() ? 'selected' : ''}>${item.name}</option>`).join('')}
+        </select>
+      </div>
+      <div>
+        <label>Harga</label>
+        <input type="number" name="price" value="${product?.price || ''}" />
+      </div>
+      <div>
+        <label>Harga Coret</label>
+        <input type="number" name="comparePrice" value="${product?.comparePrice || ''}" />
+      </div>
+      <div class="full-span">
+        <label>Short Description</label>
+        <textarea name="shortDescription" rows="3">${product?.shortDescription || ''}</textarea>
+      </div>
+      <div class="full-span">
+        <label>Deskripsi Lengkap</label>
+        <textarea name="description" rows="6">${product?.description || ''}</textarea>
+      </div>
+      <div class="full-span">
+        <label>Link Affiliate Shopee</label>
+        <input type="url" name="affiliateUrl" value="${product?.affiliateUrl || ''}" placeholder="https://shopee.co.id/..." required />
+      </div>
+      <div>
+        <label>Brand</label>
+        <input type="text" name="brand" value="${product?.brand || ''}" />
+      </div>
+      <div>
+        <label>Tag (pisahkan dengan koma)</label>
+        <input type="text" name="tags" value="${product?.tags?.join(', ') || ''}" />
+      </div>
+      <div>
+        <label>Rating</label>
+        <input type="number" step="0.1" name="rating" value="${product?.rating || 4.8}" />
+      </div>
+      <div>
+        <label>Upload Gambar</label>
+        <input type="file" name="images" multiple accept="image/*" />
+      </div>
+      <div>
+        <label>Upload Video</label>
+        <input type="file" name="videos" multiple accept="video/*" />
+      </div>
+      <div>
+        <label>Link Gambar (1 link per baris)</label>
+        <textarea name="imageUrls" rows="4"></textarea>
+      </div>
+      <div>
+        <label>Link Video (1 link per baris)</label>
+        <textarea name="videoUrls" rows="4"></textarea>
+      </div>
+      <div>
+        <label>Meta Title</label>
+        <input type="text" name="metaTitle" value="${product?.metaTitle || ''}" />
+      </div>
+      <div>
+        <label>Meta Description</label>
+        <input type="text" name="metaDescription" value="${product?.metaDescription || ''}" />
+      </div>
+      <div class="checkbox-group full-span">
+        <label><input type="checkbox" name="isFeatured" ${product?.isFeatured ? 'checked' : ''} /> Produk unggulan</label>
+        <label><input type="checkbox" name="isTrending" ${product?.isTrending ? 'checked' : ''} /> Produk trending</label>
+      </div>
+      <div class="full-span form-actions">
+        <button type="submit" class="btn btn-primary">Simpan Produk</button>
+        <a href="/admin/products" class="btn btn-outline">Kembali</a>
+      </div>
+    </form>
+  </section>
+  `,
+  title,
+  admin
+}) %>

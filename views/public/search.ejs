@@ -1,0 +1,39 @@
+<%- include('../layouts/main', {
+  body: `
+  <section class="page-head">
+    <div class="container">
+      <h1>Cari Produk</h1>
+      <form class="search-form search-form-page" action="/search" method="GET">
+        <input type="text" name="q" value="${keyword || ''}" placeholder="Cari produk favoritmu" />
+        <button type="submit" class="btn btn-primary">Cari</button>
+      </form>
+      ${message ? `<p class="search-message">${message}</p>` : ''}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="product-grid">
+        ${products.length ? products.map((product) => `
+          <article class="product-card">
+            <a href="/produk/${product.slug}" class="product-image-wrap">
+              <img src="${(product.images && product.images[0]) || 'https://via.placeholder.com/600x600?text=TemanBelanja'}" alt="${product.title}" class="product-image" />
+            </a>
+            <div class="product-content">
+              <span class="product-category">${product.category?.name || ''}</span>
+              <h3><a href="/produk/${product.slug}">${product.title}</a></h3>
+              <p class="product-price">Rp ${Number(product.price || 0).toLocaleString('id-ID')}</p>
+              <div class="product-actions">
+                <a href="/produk/${product.slug}" class="btn btn-outline">Detail</a>
+                <a href="/go/${product.slug}" class="btn btn-primary" target="_blank" rel="nofollow sponsored">Beli di Shopee</a>
+              </div>
+            </div>
+          </article>
+        `).join('') : '<div class="empty-state">Masukkan kata kunci untuk mencari produk.</div>'}
+      </div>
+    </div>
+  </section>
+  `,
+  title,
+  categories
+}) %>

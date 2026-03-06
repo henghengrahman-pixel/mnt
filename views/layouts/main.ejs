@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title || 'TemanBelanja' %></title>
+  <meta name="description" content="<%= metaDescription || 'TemanBelanja adalah situs rekomendasi affiliate Shopee yang berisi pilihan produk terbaik.' %>" />
+  <meta name="robots" content="index,follow" />
+  <meta property="og:title" content="<%= title || 'TemanBelanja' %>" />
+  <meta property="og:description" content="<%= metaDescription || 'TemanBelanja adalah situs rekomendasi affiliate Shopee.' %>" />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo">TemanBelanja</a>
+      <nav class="main-nav" id="mainNav">
+        <a href="/">Home</a>
+        <% if (typeof categories !== 'undefined' && categories.length) { %>
+          <% categories.slice(0, 6).forEach((item) => { %>
+            <a href="/kategori/<%= item.slug %>"><%= item.name %></a>
+          <% }) %>
+        <% } %>
+        <a href="/search">Cari</a>
+      </nav>
+      <button type="button" class="menu-toggle" id="menuToggle">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <%- body %>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>TemanBelanja</h3>
+        <p>Website affiliate Shopee yang rapi, cepat, dan mobile friendly.</p>
+      </div>
+      <div>
+        <h4>Kategori</h4>
+        <ul>
+          <% if (typeof categories !== 'undefined' && categories.length) { %>
+            <% categories.slice(0, 6).forEach((item) => { %>
+              <li><a href="/kategori/<%= item.slug %>"><%= item.name %></a></li>
+            <% }) %>
+          <% } %>
+        </ul>
+      </div>
+      <div>
+        <h4>Info</h4>
+        <p>Semua tombol beli akan diarahkan ke link affiliate Shopee.</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">© <%= currentYear %> TemanBelanja</div>
+  </footer>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>

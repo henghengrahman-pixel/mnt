@@ -1,0 +1,40 @@
+<%- include('../layouts/admin', {
+  body: `
+  <section class="stats-grid">
+    <article class="stat-card"><h3>Total Produk</h3><p>${stats.productCount}</p></article>
+    <article class="stat-card"><h3>Total Kategori</h3><p>${stats.categoryCount}</p></article>
+    <article class="stat-card"><h3>Total Artikel</h3><p>${stats.articleCount}</p></article>
+  </section>
+
+  <section class="admin-panel">
+    <div class="section-head">
+      <h2>Produk Terbaru</h2>
+      <a href="/admin/products/new" class="btn btn-primary">Tambah Produk</a>
+    </div>
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Nama</th>
+            <th>Kategori</th>
+            <th>Harga</th>
+            <th>Klik</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${latestProducts.length ? latestProducts.map((item) => `
+            <tr>
+              <td>${item.title}</td>
+              <td>${item.category?.name || '-'}</td>
+              <td>Rp ${Number(item.price || 0).toLocaleString('id-ID')}</td>
+              <td>${item.clickCount || 0}</td>
+            </tr>
+          `).join('') : '<tr><td colspan="4">Belum ada produk.</td></tr>'}
+        </tbody>
+      </table>
+    </div>
+  </section>
+  `,
+  title,
+  admin
+}) %>

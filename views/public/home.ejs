@@ -1,0 +1,70 @@
+<%- include('../layouts/main', {
+  body: `
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="badge">Affiliate Shopee Pilihan</span>
+        <h1>TemanBelanja: Rekomendasi Produk Terbaik untuk Belanja Lebih Mudah</h1>
+        <p>Jelajahi skincare, fashion, parfum, dan banyak kategori lain. Klik produk lalu langsung beli di Shopee lewat link affiliate.</p>
+        <form class="search-form" action="/search" method="GET">
+          <input type="text" name="q" placeholder="Cari produk, merek, atau kategori" />
+          <button type="submit" class="btn btn-primary">Cari</button>
+        </form>
+      </div>
+      <div class="hero-card">
+        <h3>Kategori populer</h3>
+        <div class="category-chips">
+          ${categories.map((item) => `<a href="/kategori/${item.slug}">${item.name}</a>`).join('')}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Kategori Pilihan</h2>
+        <a href="/search">Lihat semua</a>
+      </div>
+      <div class="category-grid">
+        ${categories.map((item) => `
+          <a class="category-card" href="/kategori/${item.slug}">
+            <div class="category-icon">🛍️</div>
+            <h3>${item.name}</h3>
+            <p>${item.description || 'Kumpulan produk terbaik dari kategori ini.'}</p>
+          </a>
+        `).join('')}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-soft">
+    <div class="container">
+      <div class="section-head">
+        <h2>Produk Terbaru</h2>
+      </div>
+      <div class="product-grid">
+        ${products.map((product) => `
+          <article class="product-card">
+            <a href="/produk/${product.slug}" class="product-image-wrap">
+              <img src="${(product.images && product.images[0]) || 'https://via.placeholder.com/600x600?text=TemanBelanja'}" alt="${product.title}" class="product-image" />
+            </a>
+            <div class="product-content">
+              <span class="product-category">${product.category?.name || 'Produk'}</span>
+              <h3><a href="/produk/${product.slug}">${product.title}</a></h3>
+              <p class="product-price">Rp ${Number(product.price || 0).toLocaleString('id-ID')}</p>
+              <div class="product-actions">
+                <a href="/produk/${product.slug}" class="btn btn-outline">Detail</a>
+                <a href="/go/${product.slug}" class="btn btn-primary" target="_blank" rel="nofollow sponsored">Beli di Shopee</a>
+              </div>
+            </div>
+          </article>
+        `).join('')}
+      </div>
+    </div>
+  </section>
+  `,
+  title,
+  metaDescription,
+  categories
+}) %>

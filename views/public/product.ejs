@@ -1,0 +1,63 @@
+<%- include('../layouts/main', {
+  body: product ? `
+  <section class="section">
+    <div class="container product-detail-grid">
+      <div>
+        <img src="${(product.images && product.images[0]) || 'https://via.placeholder.com/700x700?text=TemanBelanja'}" alt="${product.title}" class="detail-image" />
+        ${(product.videos && product.videos.length) ? product.videos.map((item) => `<video controls class="detail-video"><source src="${item}"></video>`).join('') : ''}
+      </div>
+      <div>
+        <span class="badge">${product.category?.name || 'Produk'}</span>
+        <h1>${product.title}</h1>
+        <p class="detail-price">Rp ${Number(product.price || 0).toLocaleString('id-ID')}</p>
+        ${product.comparePrice ? `<p class="detail-compare">Harga normal Rp ${Number(product.comparePrice || 0).toLocaleString('id-ID')}</p>` : ''}
+        <p class="rating">⭐ ${product.rating || 4.8} / 5</p>
+        <p>${product.shortDescription || product.description || 'Produk pilihan dari TemanBelanja.'}</p>
+        <div class="detail-actions">
+          <a href="/go/${product.slug}" class="btn btn-primary btn-lg" target="_blank" rel="nofollow sponsored">Checkout / Beli di Shopee</a>
+          <a href="/kategori/${product.category?.slug || ''}" class="btn btn-outline btn-lg">Lihat kategori</a>
+        </div>
+        <div class="detail-box">
+          <h3>Deskripsi</h3>
+          <p>${product.description || 'Belum ada deskripsi tambahan.'}</p>
+        </div>
+        <div class="detail-box">
+          <h3>Info Produk</h3>
+          <ul class="detail-list">
+            <li>Brand: ${product.brand || '-'}</li>
+            <li>Klik affiliate: ${product.clickCount || 0}</li>
+            <li>Tag: ${(product.tags || []).join(', ') || '-'}</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-soft">
+    <div class="container">
+      <div class="section-head">
+        <h2>Produk Terkait</h2>
+      </div>
+      <div class="product-grid">
+        ${relatedProducts.length ? relatedProducts.map((item) => `
+          <article class="product-card">
+            <a href="/produk/${item.slug}" class="product-image-wrap">
+              <img src="${(item.images && item.images[0]) || 'https://via.placeholder.com/600x600?text=TemanBelanja'}" alt="${item.title}" class="product-image" />
+            </a>
+            <div class="product-content">
+              <h3><a href="/produk/${item.slug}">${item.title}</a></h3>
+              <p class="product-price">Rp ${Number(item.price || 0).toLocaleString('id-ID')}</p>
+              <a href="/go/${item.slug}" class="btn btn-primary" target="_blank" rel="nofollow sponsored">Beli di Shopee</a>
+            </div>
+          </article>
+        `).join('') : '<div class="empty-state">Belum ada produk terkait.</div>'}
+      </div>
+    </div>
+  </section>
+  ` : `
+  <section class="section"><div class="container"><div class="empty-state">Produk tidak ditemukan.</div></div></section>
+  `,
+  title,
+  metaDescription,
+  categories
+}) %>

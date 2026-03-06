@@ -1,0 +1,43 @@
+<%- include('../layouts/admin', {
+  body: `
+  <section class="admin-panel">
+    <div class="section-head">
+      <h2>Daftar Produk</h2>
+      <a href="/admin/products/new" class="btn btn-primary">Tambah Produk</a>
+    </div>
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Produk</th>
+            <th>Kategori</th>
+            <th>Harga</th>
+            <th>Klik</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${products.length ? products.map((item) => `
+            <tr>
+              <td>${item.title}</td>
+              <td>${item.category?.name || '-'}</td>
+              <td>Rp ${Number(item.price || 0).toLocaleString('id-ID')}</td>
+              <td>${item.clickCount || 0}</td>
+              <td>
+                <div class="action-group">
+                  <a href="/admin/products/${item._id}/edit" class="btn btn-outline">Edit</a>
+                  <form action="/admin/products/${item._id}?_method=DELETE" method="POST" onsubmit="return confirm('Hapus produk ini?')">
+                    <button type="submit" class="btn btn-danger">Hapus</button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+          `).join('') : '<tr><td colspan="5">Belum ada produk.</td></tr>'}
+        </tbody>
+      </table>
+    </div>
+  </section>
+  `,
+  title,
+  admin
+}) %>
